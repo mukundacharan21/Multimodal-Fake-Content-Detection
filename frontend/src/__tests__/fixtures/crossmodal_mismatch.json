@@ -1,0 +1,554 @@
+{
+ "analysis_id": "f313678186834a97bd29bc6b2b01c401",
+ "modality": "crossmodal",
+ "status": "completed",
+ "created_at": "2026-12-04T19:24:35.838336Z",
+ "completed_at": "2026-12-04T19:24:36.282897Z",
+ "title": "India launched a new satellite on 15 August 2026. The satellite will provide free high-speed internet to\u2026",
+ "verdict": "MISMATCH",
+ "headline": "The image does not match the article",
+ "model_id": "cross-modal-verification",
+ "model_version": "1.0",
+ "batch_id": null,
+ "summary_counts": {
+  "SUPPORTED": 1,
+  "MISLEADING": 1,
+  "CONTRADICTED": 1,
+  "UNVERIFIABLE": 1,
+  "OPINION_PREDICTION": 1
+ },
+ "started_at": "2026-12-04T19:24:35.841121Z",
+ "model": {
+  "id": "cross-modal-verification",
+  "name": "Cross-modal article and image verification",
+  "version": "1.0",
+  "framework": "Text pipeline + PyTorch classifier + vision model",
+  "details": {
+   "text": {
+    "llm_provider": "fake",
+    "llm_model": "fake-model",
+    "search_provider": "fake-search",
+    "research_depth": "basic",
+    "max_claims": 10,
+    "searches_per_claim": 2,
+    "sources_per_claim": 3
+   },
+   "image": {
+    "id": "image-resnet50-cbam-srm",
+    "version": "best_model.pth@sha256:3fb28d723c2c"
+   },
+   "vision": {
+    "provider": "gemini",
+    "model": "demo-vision-model",
+    "state": "ready"
+   }
+  }
+ },
+ "input": {
+  "article": {
+   "char_count": 246,
+   "word_count": 42,
+   "excerpt": "India launched a new satellite on 15 August 2026. The satellite will provide free high-speed internet to every Indian citizen. The mission cost Rs 500 crore. The mission was funded entirely by private companies. Critics say it is a terrible idea.",
+   "language": "en (checked heuristically)"
+  },
+  "image": {
+   "filename": "stadium.jpg",
+   "format": "JPEG",
+   "mime_type": "image/jpeg",
+   "width": 1200,
+   "height": 800,
+   "mode": "RGB",
+   "size_bytes": 84022,
+   "sha256": "d769c8dd818e26dc4e0520e9ab1d896f820f326964ec0f6e2806717d897d1e96",
+   "exif_orientation": 1
+  }
+ },
+ "progress": {
+  "stage": "done",
+  "percent": 100.0,
+  "message": "Finished",
+  "updated_at": "2026-12-04T19:24:36.283140Z",
+  "stages": {
+   "text": {
+    "label": "Article claim verification",
+    "status": "done",
+    "percent": 100.0,
+    "message": "5 claims extracted and checked"
+   },
+   "authenticity": {
+    "label": "Image authenticity detection",
+    "status": "done",
+    "percent": 100.0,
+    "message": "Classifier and Grad-CAM finished"
+   },
+   "visual": {
+    "label": "Visual content understanding",
+    "status": "done",
+    "percent": 100.0,
+    "message": "3 visual elements described"
+   },
+   "comparison": {
+    "label": "Cross-modal comparison",
+    "status": "done",
+    "percent": 100.0,
+    "message": "5 claims compared with the image"
+   }
+  }
+ },
+ "result": {
+  "analysis_id": "f313678186834a97bd29bc6b2b01c401",
+  "analysis_timestamp": "2026-12-04T19:24:36.282876+00:00",
+  "article_factuality": {
+   "factual_claims": 4,
+   "assessed_claims": 3,
+   "unchecked_claims": [
+    "C3"
+   ],
+   "verdict_counts": {
+    "SUPPORTED": 1,
+    "MISLEADING": 1,
+    "CONTRADICTED": 1
+   },
+   "claim_contributions": [
+    {
+     "claim_id": "C1",
+     "verdict": "SUPPORTED",
+     "signal": 1.0,
+     "confidence": 80,
+     "independent_groups": 2,
+     "weight": 0.8
+    },
+    {
+     "claim_id": "C2",
+     "verdict": "MISLEADING",
+     "signal": -0.6,
+     "confidence": 80,
+     "independent_groups": 1,
+     "weight": 0.64
+    },
+    {
+     "claim_id": "C4",
+     "verdict": "CONTRADICTED",
+     "signal": -1.0,
+     "confidence": 80,
+     "independent_groups": 1,
+     "weight": 0.64
+    }
+   ],
+   "verdict": "MIXED",
+   "label": "Mixed",
+   "score": -0.108,
+   "coverage": 0.75,
+   "explanation": "Of 4 factual claims: 1 supported or mostly supported, 1 misleading or outdated, 1 contradicted, 1 could not be checked. Each checked claim is weighted by the confidence of its verdict and by how many independent sources back it; unchecked claims are left out rather than counted as false.",
+   "notes": []
+  },
+  "article_claims": [
+   {
+    "claim_id": "C1",
+    "text": "India launched a new satellite on 15 August 2026.",
+    "original_text": "India launched a new satellite on 15 August 2026.",
+    "claim_type": "factual",
+    "category": "event",
+    "status": "verified",
+    "verdict": "SUPPORTED",
+    "confidence_score": 80,
+    "confidence_level": "High",
+    "explanation": "Assessment based on [E1].",
+    "final_reasoning": "The cited evidence determines this verdict.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "E1",
+      "source_id": "S1",
+      "source_title": "PIB",
+      "publisher": "Press Information Bureau, Government of India",
+      "url": "https://pib.gov.in/1",
+      "publication_date": null,
+      "excerpt": "ISRO launched the satellite on 15 August 2026 from Sriharikota",
+      "evidence_relationship": "supports"
+     },
+     {
+      "evidence_id": "E2",
+      "source_id": "S2",
+      "source_title": "The Hindu",
+      "publisher": "The Hindu",
+      "url": "https://www.thehindu.com/2",
+      "publication_date": null,
+      "excerpt": "the satellite lifted off on 15 August 2026 as planned",
+      "evidence_relationship": "supports"
+     }
+    ],
+    "contradicting_evidence": [],
+    "sources": [
+     {
+      "source_id": "S1",
+      "title": "PIB",
+      "url": "https://pib.gov.in/1",
+      "publisher": "Press Information Bureau, Government of India",
+      "publication_date": null
+     },
+     {
+      "source_id": "S2",
+      "title": "The Hindu",
+      "url": "https://www.thehindu.com/2",
+      "publisher": "The Hindu",
+      "publication_date": null
+     }
+    ]
+   },
+   {
+    "claim_id": "C2",
+    "text": "The satellite will provide free high-speed internet to every Indian citizen.",
+    "original_text": "The satellite will provide free high-speed internet to every Indian citizen.",
+    "claim_type": "factual",
+    "category": "event",
+    "status": "verified",
+    "verdict": "MISLEADING",
+    "confidence_score": 80,
+    "confidence_level": "High",
+    "explanation": "Assessment based on [E3].",
+    "final_reasoning": "The cited evidence determines this verdict.",
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "sources": [
+     {
+      "source_id": "S3",
+      "title": "BOOM fact check",
+      "url": "https://www.boomlive.in/fact-check/4",
+      "publisher": "BOOM",
+      "publication_date": null
+     }
+    ]
+   },
+   {
+    "claim_id": "C3",
+    "text": "The mission cost Rs 500 crore.",
+    "original_text": "The mission cost Rs 500 crore.",
+    "claim_type": "factual",
+    "category": "event",
+    "status": "verified",
+    "verdict": "UNVERIFIABLE",
+    "confidence_score": 55,
+    "confidence_level": "Low",
+    "explanation": "No evidence was retrieved.",
+    "final_reasoning": "The cited evidence determines this verdict.",
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "sources": []
+   },
+   {
+    "claim_id": "C4",
+    "text": "The mission was funded entirely by private companies.",
+    "original_text": "The mission was funded entirely by private companies.",
+    "claim_type": "factual",
+    "category": "event",
+    "status": "verified",
+    "verdict": "CONTRADICTED",
+    "confidence_score": 80,
+    "confidence_level": "High",
+    "explanation": "Assessment based on [E4].",
+    "final_reasoning": "The cited evidence determines this verdict.",
+    "supporting_evidence": [],
+    "contradicting_evidence": [
+     {
+      "evidence_id": "E4",
+      "source_id": "S4",
+      "source_title": "Reuters",
+      "publisher": "Reuters",
+      "url": "https://www.reuters.com/3",
+      "publication_date": null,
+      "excerpt": "the mission was financed by the government budget, not by private companies",
+      "evidence_relationship": "contradicts"
+     }
+    ],
+    "sources": [
+     {
+      "source_id": "S4",
+      "title": "Reuters",
+      "url": "https://www.reuters.com/3",
+      "publisher": "Reuters",
+      "publication_date": null
+     }
+    ]
+   },
+   {
+    "claim_id": "C5",
+    "text": "Critics say it is a terrible idea.",
+    "original_text": "Critics say it is a terrible idea.",
+    "claim_type": "opinion",
+    "category": "event",
+    "status": "not_applicable",
+    "verdict": "OPINION_PREDICTION",
+    "confidence_score": null,
+    "confidence_level": null,
+    "explanation": "Classified as opinion; it is not an ordinary verifiable factual statement.",
+    "final_reasoning": "The statement was classified as opinion during claim extraction, so no web research was performed and it is not presented as a proven fact.",
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "sources": []
+   }
+  ],
+  "image_authenticity": {
+   "verdict": "LIKELY_MANIPULATED",
+   "label": "Likely manipulated",
+   "classifier_label": "FAKE",
+   "fake_probability": 0.677383,
+   "confidence": 0.677383,
+   "threshold": 0.5,
+   "inconclusive_band": [
+    0.4,
+    0.6
+   ],
+   "explanation": "The classifier's fake probability (0.677) is clearly above its 0.5 threshold.",
+   "images": {
+    "original": "/api/v1/artifacts/f313678186834a97bd29bc6b2b01c401/original.jpg",
+    "model_input": "/api/v1/artifacts/f313678186834a97bd29bc6b2b01c401/model_input.png",
+    "gradcam_overlay": "/api/v1/artifacts/f313678186834a97bd29bc6b2b01c401/gradcam_overlay.png",
+    "gradcam_heatmap": "/api/v1/artifacts/f313678186834a97bd29bc6b2b01c401/gradcam_heatmap.png"
+   },
+   "gradcam": {
+    "available": true,
+    "target_layer": "backbone.layer4 (last ResNet50 stage)",
+    "target": "the model's single output logit (FAKE direction)",
+    "colormap": "jet",
+    "overlay_alpha": 0.45,
+    "explanation": "Grad-CAM weights the layer4 activation maps by the gradient of the fake logit. Warm regions are where the model's features most increased its fake score for this image. It shows what influenced this model, not proof of where or how an image was manipulated, and it does not cover the separate SRM noise branch."
+   }
+  },
+  "fake_probability": 0.677383,
+  "image_description": {
+   "summary": "A crowded cricket stadium during a match.",
+   "image_type": "photograph",
+   "main_subjects": [
+    "cricket stadium",
+    "crowd"
+   ],
+   "objects": [],
+   "activities": [],
+   "scene": "A stadium at night.",
+   "setting": "outdoor",
+   "people_description": "No individual is identifiable.",
+   "visible_text": [],
+   "identified_entities": [],
+   "visible_dates_or_times": [],
+   "location_clues": [],
+   "cannot_establish": [
+    "exact location",
+    "date of capture"
+   ],
+   "quality_notes": "Sharp, no visible editing."
+  },
+  "extracted_visual_elements": [
+   {
+    "element_id": "V1",
+    "category": "scene",
+    "description": "Cricket stadium with floodlights",
+    "location_in_image": "centre",
+    "certainty": "clear"
+   },
+   {
+    "element_id": "V2",
+    "category": "group_of_people",
+    "description": "Crowd in stands",
+    "location_in_image": "centre",
+    "certainty": "clear"
+   },
+   {
+    "element_id": "V3",
+    "category": "activity",
+    "description": "Players on a cricket pitch",
+    "location_in_image": "centre",
+    "certainty": "clear"
+   }
+  ],
+  "claim_image_comparisons": [
+   {
+    "claim_id": "C1",
+    "claim_text": "India launched a new satellite on 15 August 2026.",
+    "claim_type": "factual",
+    "text_verdict": "SUPPORTED",
+    "visually_assessable": true,
+    "relation": "NOT_SHOWN",
+    "relation_label": "Does not show this",
+    "model_relation": "NOT_SHOWN",
+    "visual_evidence_ids": [],
+    "visual_evidence": "Nothing in the image addresses this claim.",
+    "visual_elements": [],
+    "unestablished_aspects": [],
+    "explanation": "NOT_SHOWN for C1.",
+    "policy_notes": []
+   },
+   {
+    "claim_id": "C2",
+    "claim_text": "The satellite will provide free high-speed internet to every Indian citizen.",
+    "claim_type": "factual",
+    "text_verdict": "MISLEADING",
+    "visually_assessable": true,
+    "relation": "NOT_SHOWN",
+    "relation_label": "Does not show this",
+    "model_relation": "NOT_SHOWN",
+    "visual_evidence_ids": [],
+    "visual_evidence": "Nothing in the image addresses this claim.",
+    "visual_elements": [],
+    "unestablished_aspects": [],
+    "explanation": "NOT_SHOWN for C2.",
+    "policy_notes": []
+   },
+   {
+    "claim_id": "C3",
+    "claim_text": "The mission cost Rs 500 crore.",
+    "claim_type": "factual",
+    "text_verdict": "UNVERIFIABLE",
+    "visually_assessable": false,
+    "relation": "NOT_SHOWN",
+    "relation_label": "Does not show this",
+    "model_relation": "NOT_SHOWN",
+    "visual_evidence_ids": [],
+    "visual_evidence": "Nothing in the image addresses this claim.",
+    "visual_elements": [],
+    "unestablished_aspects": [],
+    "explanation": "NOT_SHOWN for C3.",
+    "policy_notes": []
+   },
+   {
+    "claim_id": "C4",
+    "claim_text": "The mission was funded entirely by private companies.",
+    "claim_type": "factual",
+    "text_verdict": "CONTRADICTED",
+    "visually_assessable": false,
+    "relation": "NOT_SHOWN",
+    "relation_label": "Does not show this",
+    "model_relation": "NOT_SHOWN",
+    "visual_evidence_ids": [],
+    "visual_evidence": "Nothing in the image addresses this claim.",
+    "visual_elements": [],
+    "unestablished_aspects": [],
+    "explanation": "NOT_SHOWN for C4.",
+    "policy_notes": []
+   },
+   {
+    "claim_id": "C5",
+    "claim_text": "Critics say it is a terrible idea.",
+    "claim_type": "opinion",
+    "text_verdict": "OPINION_PREDICTION",
+    "visually_assessable": false,
+    "relation": "NOT_SHOWN",
+    "relation_label": "Does not show this",
+    "model_relation": "NOT_SHOWN",
+    "visual_evidence_ids": [],
+    "visual_evidence": "Nothing in the image addresses this claim.",
+    "visual_elements": [],
+    "unestablished_aspects": [],
+    "explanation": "NOT_SHOWN for C5.",
+    "policy_notes": []
+   }
+  ],
+  "relationship_verdict": "MISMATCH",
+  "relationship": {
+   "verdict": "MISMATCH",
+   "label": "Mismatch",
+   "meaning": "The image depicts something materially unrelated to the article or contradicts its central visual description.",
+   "decision_rule": "The image shows a subject materially unrelated to what the article describes.",
+   "explanation": "Scripted overall explanation.",
+   "article_subject": "Scripted subject.",
+   "topic_relation": "unrelated_subject",
+   "topic_relation_confidence": "high",
+   "topic_relation_explanation": "Scripted topic explanation.",
+   "depicts_reported_event": "cannot_tell",
+   "contradicting_elements": [],
+   "alternative_interpretations": [],
+   "model_suggested_verdict": "MISMATCH",
+   "policy_notes": [],
+   "relation_counts": {
+    "NOT_SHOWN": 5
+   },
+   "visually_assessable_claims": 2,
+   "provenance_caveat": "Visual consistency does not establish when or where the photograph was taken, who took it, or that it shows the reported event.",
+   "status": "completed"
+  },
+  "final_assessment": {
+   "headline": "The image does not match the article",
+   "summary": "The article mixes supported claims with claims that are unsupported, misleading or contradicted. The image classifier indicates possible manipulation (fake probability 0.68). The image does not correspond to the article's subject. It may be unrelated or used out of context.",
+   "article": "The article mixes supported claims with claims that are unsupported, misleading or contradicted.",
+   "image": "The image classifier indicates possible manipulation (fake probability 0.68).",
+   "relationship": "The image does not correspond to the article's subject. It may be unrelated or used out of context.",
+   "flags": [
+    "possible_out_of_context_image",
+    "possible_manipulated_image",
+    "article_partly_unsupported"
+   ],
+   "cautions": [
+    "These are automated assessments, not definitive proof.",
+    "The article's truth was judged from web evidence only, never from the image.",
+    "A REAL classifier result is not proof of authenticity, provenance or correct captioning.",
+    "An unrelated image does not make the article's claims false; it only means the image does not illustrate them."
+   ],
+   "verdicts": {
+    "article_factuality": "MIXED",
+    "image_authenticity": "LIKELY_MANIPULATED",
+    "relationship": "MISMATCH"
+   }
+  },
+  "limitations": [
+   "These are automated assessments, not definitive proof.",
+   "The image classifier was trained on face images (real vs fake or AI-generated faces); on other images its result is less reliable.",
+   "The image description and comparison come from a general vision model, which can miss or misread details.",
+   "Article factuality is derived from claim verdicts weighted by confidence and independent sources; it is not a probability that the article is true.",
+   "The article's truth was judged from web evidence only, never from the image.",
+   "A REAL classifier result is not proof of authenticity, provenance or correct captioning.",
+   "An unrelated image does not make the article's claims false; it only means the image does not illustrate them.",
+   "Article verification: C3: The searches returned no usable results for this claim.",
+   "Article verification: C3: insufficient reliable evidence was retrieved to verify this claim.",
+   "Article verification: Publication dates were unavailable for 4 of 4 evidence items, which limits judgements about whether information is current."
+  ],
+  "visual_understanding": {
+   "status": "completed",
+   "provider": "fake-vision",
+   "model": "fake-vision-model",
+   "reason": null
+  },
+  "stages": {
+   "text": {
+    "label": "Article claim verification",
+    "status": "done",
+    "percent": 100.0,
+    "message": "5 claims extracted and checked"
+   },
+   "authenticity": {
+    "label": "Image authenticity detection",
+    "status": "done",
+    "percent": 100.0,
+    "message": "Classifier and Grad-CAM finished"
+   },
+   "visual": {
+    "label": "Visual content understanding",
+    "status": "done",
+    "percent": 100.0,
+    "message": "3 visual elements described"
+   },
+   "comparison": {
+    "label": "Cross-modal comparison",
+    "status": "done",
+    "percent": 100.0,
+    "message": "5 claims compared with the image"
+   }
+  }
+ },
+ "warnings": [],
+ "limitations": [
+  "These are automated assessments, not definitive proof.",
+  "The image classifier was trained on face images (real vs fake or AI-generated faces); on other images its result is less reliable.",
+  "The image description and comparison come from a general vision model, which can miss or misread details.",
+  "Article factuality is derived from claim verdicts weighted by confidence and independent sources; it is not a probability that the article is true.",
+  "The article's truth was judged from web evidence only, never from the image.",
+  "A REAL classifier result is not proof of authenticity, provenance or correct captioning.",
+  "An unrelated image does not make the article's claims false; it only means the image does not illustrate them.",
+  "Article verification: C3: The searches returned no usable results for this claim.",
+  "Article verification: C3: insufficient reliable evidence was retrieved to verify this claim.",
+  "Article verification: Publication dates were unavailable for 4 of 4 evidence items, which limits judgements about whether information is current."
+ ],
+ "error": null,
+ "report_formats": [
+  "html",
+  "json"
+ ]
+}

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+  
+                                                                                         
+                                                                                      
+                              
+  
+:root {
+  --paper: #eef1ee;
+  --surface: #ffffff;
+  --surface-2: #f5f7f5;
+  --ink: #1a1f2b;
+  --ink-2: #4f5664;
+  --ink-3: #6f7684;
+  --rule: #d3d9d6;
+  --rule-strong: #a7afac;
+  --good: #1b7a35;
+  --bad: #c0282d;
+  --warn: #a35f00;
+  --info: #1f63c4;
+  --mod-text: #257de0;
+  --mod-image: #f47230;
+  --mod-video: #00b894;
+  --mod-cross: #8b5cf6;
+  --threshold: #1a1f2b;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #12161d;
+  --surface: #191e27;
+  --surface-2: #1f2530;
+  --ink: #e8eaee;
+  --ink-2: #a5acb8;
+  --ink-3: #8a919d;
+  --rule: #2b323e;
+  --rule-strong: #46505e;
+  --good: #47c06a;
+  --bad: #f0605d;
+  --warn: #e3a33a;
+  --info: #6aa5f2;
+  --mod-text: #338ced;
+  --mod-image: #e76624;
+  --mod-video: #00a888;
+  --mod-cross: #9f7aea;
+  --threshold: #e8eaee;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --color-mod-text: var(--mod-text);
+  --color-mod-image: var(--mod-image);
+  --color-mod-video: var(--mod-video);
+  --color-mod-cross: var(--mod-cross);
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-read: "Newsreader Variable", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.55;
+    font-feature-settings: "ss01" on;
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--ink) 18%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+                                                                                                  
+  .tabular {
+    font-variant-numeric: lining-nums;
+  }
+}
+
+                                                                       
+.ruler-ticks {
+  background-image:
+    repeating-linear-gradient(to right, var(--rule-strong) 0 1px, transparent 1px 10%),
+    repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 2%);
+  background-size: 100% 10px, 100% 5px;
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+}
+
+.read {
+  font-family: var(--font-read);
+  font-optical-sizing: auto;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms           ;
+    animation-iteration-count: 1           ;
+    transition-duration: 0.01ms           ;
+    scroll-behavior: auto           ;
+  }
+}
+
+@keyframes spectrum-in {
+  from { transform: scaleY(0.15); opacity: 0.2; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+.spectrum-bar {
+  transform-origin: bottom;
+  animation: spectrum-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes scan {
+  0% { top: -33%; }
+  100% { top: 100%; }
+}
